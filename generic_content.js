@@ -213,6 +213,16 @@
         return null;
     }
 
+    function cleanImageUrl(rawUrl) {
+        if (!rawUrl) return '';
+        let url = rawUrl;
+        // Clean Displate speedsize query parameters to fetch full high-res original artwork
+        if (url.includes('cdn.displate.com')) {
+            url = url.split('?')[0];
+        }
+        return url;
+    }
+
     document.addEventListener('mouseover', (e) => {
         if (!isExtensionEnabled) return;
         let target = e.target;
@@ -231,17 +241,18 @@
             let height = 0;
 
             if (element.tagName === 'IMG') {
-                width = element.naturalWidth || element.width || 0;
-                height = element.naturalHeight || element.height || 0;
+                width = Math.max(element.naturalWidth || 0, element.width || 0, element.clientWidth || 0);
+                height = Math.max(element.naturalHeight || 0, element.height || 0, element.clientHeight || 0);
             } else {
                 width = element.clientWidth || 0;
                 height = element.clientHeight || 0;
             }
 
-            // High-res check: must be >= 600px in either width or height
-            if (Math.max(width, height) >= 600) {
-                // If it is a nearby image, position the overlay relative to the image
-                showOverlayForElement(element, url);
+            // Universal artwork check: must be >= 250px in either width or height
+            // (Captures Displate, Etsy, Redbubble, FineArtAmerica, Shopify & all web cards while ignoring small icons/avatars)
+            if (Math.max(width, height) >= 250) {
+                const cleanedUrl = cleanImageUrl(url);
+                showOverlayForElement(element, cleanedUrl);
                 return;
             }
         }

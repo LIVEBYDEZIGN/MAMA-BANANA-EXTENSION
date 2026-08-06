@@ -7,10 +7,21 @@ const MAMA_BANANA_PRIMARY_URL = "https://mama-banana.netlify.app/";
 const DEFAULT_MODEL = '3.1';
 const DEFAULT_PROMPT = `[CORE MISSION: VARIATION] Analyze the uploaded artwork. PRESERVE the core concept, main subject, and exact artistic style. DO NOT change the species, main character, or core identity of the design. Do not duplicate the image exactly 1:1. Render a fresh composition with a slightly different layout, pose, or framing, acting as a new original variant in the same art collection. [QUALITY OVERRIDE: 8K & CRISP] Ignore all pixelation, blur, or compression artifacts from the reference. Render the new image from scratch with pristine, 8K-quality detail and surgically sharp edges. [IGNORE STAGING] Focus EXCLUSIVELY on the flat artwork itself. Ignore the room, furniture, frames, or lighting in the photo. [MULTI-PANEL RULE] If the reference art is split across canvases, ignore the splits. Generate ONE seamless, continuous image.`;
 
+// Clean CDN image URLs (e.g., Displate speedsize query parameters)
+function cleanCdnImageUrl(rawUrl) {
+    if (!rawUrl) return rawUrl;
+    let url = rawUrl;
+    if (url.includes('cdn.displate.com')) {
+        url = url.split('?')[0];
+    }
+    return url;
+}
+
 // Convert image URL to Base64 blob and determine orientation
 async function processImage(url) {
     try {
-        const response = await fetch(url);
+        const targetUrl = cleanCdnImageUrl(url);
+        const response = await fetch(targetUrl);
         const blob = await response.blob();
 
         // Read image bitmap to get dimensions
@@ -40,14 +51,13 @@ async function processImage(url) {
 }
 
 // Reusable reinvent execution handler
-// Reusable reinvent execution handler
 async function executeReinvent(imageUrl, title, targetOrientation, tabId, sendResponse) {
     try {
         const { base64, aspectRatio, width, height } = await processImage(imageUrl);
 
-        // Enforce image size > 600px (either width or height >= 600)
-        if (width < 600 && height < 600) {
-            const errorMsg = `ONECLICKART.AI: Image is too small (${width}x${height}px). Reinvention requires at least one dimension to be 600px or larger.`;
+        // Enforce image size >= 250px (either width or height >= 250)
+        if (width < 250 && height < 250) {
+            const errorMsg = `ONECLICKART.AI: Image is too small (${width}x${height}px). Reinvention requires at least one dimension to be 250px or larger.`;
             if (tabId) {
                 try {
                     chrome.scripting.executeScript({

@@ -18,7 +18,7 @@ AI-powered artwork variant creator for Pinterest, Etsy, Midjourney, and any site
 ONECLICKART.AI is an AI-powered assistant that lets you easily recreate and reinvent existing artworks. Designed for digital artists, print-on-demand creators, and designers, it adds a sleek overlay on images to quickly generate horizontal or vertical variants using the Mama Banana platform.
 
 Features:
-- Hover Overlay: Hover over any high-resolution image (600px+) on the web to instantly see vertical (2:3) or horizontal (3:2) creation options.
+- Hover Overlay: Hover over any artwork or product image (250px+) on the web to instantly see vertical (2:3) or horizontal (3:2) creation options.
 - Multi-Platform Support: Seamlessly integrates with Pinterest, Etsy, Midjourney, Displate, and more.
 - Pinterest Sorter: On Pinterest, collect pins in the background and sort them by engagement (saves, repins, comments, shares, reactions) to identify viral trends, then generate variations.
 - Master Toggle: Need to disable the overlays temporarily? Turn the extension ON/OFF with a simple switch in the side panel.
