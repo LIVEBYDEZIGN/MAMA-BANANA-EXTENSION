@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "ONECLICKART.AI",
-    "version": "1.0",
+    "version": "1.1",
     "description": "AI-powered artwork reinvention assistant for Pinterest, Etsy, Midjourney, Displate, and more — powered by Kie AI.",
     "icons": {
         "16": "favicon.png",
